@@ -1,0 +1,3 @@
+# Inject Canvas Images Automatically via before_model_callback
+
+Rather than exposing a `view_canvas` tool that agents must remember to call, we inject the current unmodified Canvas PNG transiently as an inline image `Part` inside `before_model_callback` for both the Painter (from Round 2 onward) and the Critic. With a 31B model, relying on voluntary tool calls risks skipped visual checks or hallucinated canvas state, whereas transient automatic injection guarantees every evaluation and revision is grounded in the exact rendered image without accumulating up to 30 historical images in the context window.
